@@ -1,0 +1,85 @@
+name: checks
+
+# One workflow, no `paths` filter, so every PR runs every check. A check skipped by path filtering
+# stays "Pending" and blocks merging, so GitHub's guidance is to not require such workflows:
+# https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks
+# The `all-checks-pass` job is the one name repo-baseline's required-checks.tf lists (shared CI allows
+# three names per repo). It runs even when a needed job fails (`if: always()`), which is how
+# re-actors/alls-green says to aggregate: https://github.com/re-actors/alls-green
+#
+# Merged from upstream's cursor-skill-sync.yml, pi-load-check.yml and plugin-load-check.yml; the job
+# steps are unchanged.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cursor-skill-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if the .cursor copy differs from SKILL.md
+        run: |
+          cmp skills/i-have-adhd/SKILL.md .cursor/skills/i-have-adhd/SKILL.md || {
+            echo "::error::.cursor copy is out of sync. Run: cp skills/i-have-adhd/SKILL.md .cursor/skills/i-have-adhd/SKILL.md"
+            exit 1
+          }
+
+  pi-load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Pi
+        run: npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+      - name: Verify the Pi package, commands, status, and persisted mode
+        run: python3 scripts/check_pi_extension.py
+
+  hook-parity:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Test native hook implementations
+        run: python -m unittest tests.test_always_on_hooks -v
+
+  plugin-load:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Install the plugin from this checkout into a scratch config
+        run: |
+          export CLAUDE_CONFIG_DIR="$RUNNER_TEMP/claude-scratch"
+          mkdir -p "$CLAUDE_CONFIG_DIR"
+          claude plugin marketplace add "$GITHUB_WORKSPACE"
+          claude plugin install i-have-adhd@i-have-adhd
+          claude plugin list | tee plugin-list.txt
+          grep -q "✔ enabled" plugin-list.txt || {
+            echo "::error::plugin failed to load; see claude plugin list output above"
+            exit 1
+          }
+
+  all-checks-pass:
+    if: always()
+    needs: [cursor-skill-sync, pi-load, hook-parity, plugin-load]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+        with:
+          jobs: ${{ toJSON(needs) }}

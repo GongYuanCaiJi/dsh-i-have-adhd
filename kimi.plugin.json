@@ -1,9 +1,9 @@
 {
-  "name": "i-have-adhd",
+  "name": "dsh-i-have-adhd",
   "version": "0.1.0",
-  "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible.",
+  "description": "ADHD 友好输出风格（移植自 i-have-adhd）",
   "license": "MIT",
-  "homepage": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/GongYuanCaiJi/dsh-i-have-adhd#readme",
   "skills": "./skills/",
   "interface": {
     "displayName": "I Have ADHD",
