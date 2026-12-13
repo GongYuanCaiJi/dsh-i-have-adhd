@@ -35,9 +35,9 @@ done
 # prints nothing = every upstream file is byte-identical
 ```
 
-Expected SHA-256 of the byte-identical files (all 42 upstream files shipped in this repo,
-out of 46 tracked upstream files — the other four, `README.md`, `package.json`, `LICENSE`
-and `.gitignore`, are the adapted files listed below):
+Expected SHA-256 of the byte-identical files (all 38 upstream files shipped in this repo,
+out of 46 tracked upstream files — the other eight, `README.md`, `package.json`, `LICENSE`,
+`.gitignore`, `kimi.plugin.json` and three workflows, are the adapted files listed below):
 
 ```
 776b5c4738b6dbc3e37a26e45cb8726d7d29e45682b46666c85807351af5a74b  .agents/plugins/marketplace.json
@@ -56,9 +56,6 @@ df58f55c7f6d0172491d0b8960694e47946dbcc6e4d34496430b05125063a065  .github/readme
 8430d5d92f1f29bebf0d18742df6b035c61f5a7f6fce4a7c0b51b98e9e322430  .github/readme/README.vi.md
 03bca6531175a661bdc69d3ec9953a4cd71cddc3029cf7bb5b77993a89d9a5b4  .github/readme/README.zh-CN.md
 029d8a7f85b716f60dd76ed1275a9b30b35f2804647842c6bd061d0dd0238093  .github/workflows/claude.yml
-964dd66419f3cabcdc4984f67cce24e828ce620de275350092f78afc8f717a76  .github/workflows/cursor-skill-sync.yml
-2be3f763fe1ae4790a57c6e0aff16ecb3fff9e947949a8c73e27dca82f52281e  .github/workflows/pi-load-check.yml
-e53f5147240b2911d9032b04b301b0c3873d4e747a1732cd61944c017fc1a9e2  .github/workflows/plugin-load-check.yml
 0b4f944b67b3e2467ccc2c3941fe23e7f819ad7a5b0bc46313f15b58cb840f35  GEMINI.md
 53e6f0660e35c49c5c69fb011cc5006461c9deaa98f1a4914ad5cfa13b3d80c3  INSTALL.md
 30942e8076aedb25fa544e1c5f15348f7e116c3866a27b6efa2cf9fbf4c21bb6  evals/README.md
@@ -67,7 +64,6 @@ e53f5147240b2911d9032b04b301b0c3873d4e747a1732cd61944c017fc1a9e2  .github/workfl
 f3ced9855ab3416e7d56614cd56c663042f1a206e3a1cad9aa5c676a8927d7d1  evals/runners.example.json
 d350f588f11ac7f5fcdb79d99676de6aeddef0f3755a6412ca93fc32933eb3d0  extensions/i-have-adhd.ts
 d0e615d3988a25d2ea261697aa97cc56499c5377e3c47623dc1e85a25abaf15a  gemini-extension.json
-3b973593b0e3519bca47541f705aff953b63f4515bbb864503e8b0a3a2d06140  kimi.plugin.json
 e362f93783ab179e610762c9c022debc31d460d5d3cff2259d9dbd61278fd3d9  plugin.json
 b73e663afc03a92f0c762d7d362af978fa10212d0662889d3cce24a3510dcba0  qwen-extension.json
 2339a4d50ec99c68d90e63b5a2f8b45b524f696765e370c5088eb37678e26442  hooks/always-on.mjs
@@ -92,6 +88,8 @@ e9c25391912c32903b384065cfbbec1b9447d4d35ddfe80a29b4b2e9599d7820  tests/test_alw
 | `README.md` | replaced with the port's own bilingual (CN-default) README | the port production-line convention (issue #27, A-report) requires the port template — attribution, features/effects, install at the 3rd heading, and a "what changed" section. The upstream README is the upstream's own face (its install instructions target six other agents and say nothing about dsh); shipping it verbatim would hide the port |
 | `LICENSE` | added `Copyright (c) 2026 GongYuanCaiJi (dsh port)` line | dual-copyright convention; role marked in parentheses so GitHub still detects MIT |
 | `.gitignore` | merged upstream entries (`__pycache__/`, `*.py[cod]`, `evals/results/`) into the production-line `.gitignore` | the production-line `.gitignore` is required (`.upstream/`, `.serena/`, `*.log`, …) |
+| `kimi.plugin.json` | `name`, `description`, `homepage` copied from `package.json` | upstream's `scripts/check_pi_extension.py` asserts these fields match `package.json`; after the rename the Pi check failed on `name` since the port landed |
+| `.github/workflows/cursor-skill-sync.yml`, `pi-load-check.yml`, `plugin-load-check.yml` | merged into one `checks.yml`: `paths` filters removed, jobs renamed (`cursor-skill-sync`, `pi-load`, `plugin-load`), `all-checks-pass` job added, job steps unchanged | a check skipped by path filtering stays pending and blocks merging, so it cannot be a required check; repo-baseline lists `all-checks-pass` as this repo's project check |
 | `src/index.js`, `cordis.patch.yml`, `test/*.test.js` | new files, no upstream counterpart | DeepSeek Harness has no skill service; the port exposes the skill through the harness's command seam (`/i-have-adhd` injects the SKILL.md body verbatim via `agent.followup`) |
 
 ### Why the command seam — the evidence that the skill cannot ship as a skill

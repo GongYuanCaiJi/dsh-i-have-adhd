@@ -84,10 +84,10 @@ stop adhd mode 或 normal mode    # 关闭（SKILL.md 原文规定的关法）
 <details>
 <summary>移植说明（对上游 <code>ayghri/i-have-adhd</code>，commit <code>2ed0640</code>）</summary>
 
-逐字保留（`cmp` 验证一致，42 个文件）：`skills/i-have-adhd/SKILL.md` 与 `agents/*`、
+逐字保留（`cmp` 验证一致，38 个文件）：`skills/i-have-adhd/SKILL.md` 与 `agents/*`、
 `extensions/i-have-adhd.ts`、`hooks/*`、`evals/*`、`scripts/*`、`tests/*`、
 各平台 manifest（`.claude-plugin/` `.codex-plugin/` `.cursor/` `.agents/` gemini/kimi/qwen/plugin.json）、
-`GEMINI.md`、`INSTALL.md`、`.github/*`（4 个 workflow + 5 种语言的 README/INSTALL 翻译）。
+`GEMINI.md`、`INSTALL.md`、`.github/*`（`claude.yml` + 5 种语言的 README/INSTALL 翻译；另 3 个检查 workflow 已并成 `checks.yml`）。
 
 **这一点你可以自己验，不必信我们** —— [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
 钉住了上游 commit 与每个逐字文件的 SHA-256，附可直接复制的比对命令。
@@ -100,7 +100,7 @@ stop adhd mode 或 normal mode    # 关闭（SKILL.md 原文规定的关法）
 
 **已知限制：** dsh 侧没有与上游 always-on hook（`~/.claude/.i-have-adhd-always`）等价的
 SessionStart 机制，本移植只提供 `/i-have-adhd` 按需开启；上游 `scripts/check_pi_extension.py`
-与 `pi-load-check.yml` 是 pi 语境的校验，包名按本票改为 `dsh-i-have-adhd` 后无法运行，按「全搬」规则保留未改。
+与 pi 检查是 pi 语境的校验；包名改为 `dsh-i-have-adhd` 后曾因 `kimi.plugin.json` 的 name/description/homepage 对不上而失败，现已把这三个字段同步成 `package.json` 的值，检查恢复通过。
 
 </details>
 
@@ -203,10 +203,10 @@ topic changes; when in doubt, they still apply.
 <details>
 <summary>Port notes (vs upstream <code>ayghri/i-have-adhd</code> @ <code>2ed0640</code>)</summary>
 
-Byte-identical (`cmp`-verified, 42 files): `skills/i-have-adhd/SKILL.md` and `agents/*`,
+Byte-identical (`cmp`-verified, 38 files): `skills/i-have-adhd/SKILL.md` and `agents/*`,
 `extensions/i-have-adhd.ts`, `hooks/*`, `evals/*`, `scripts/*`, `tests/*`,
 per-agent manifests (`.claude-plugin/` `.codex-plugin/` `.cursor/` `.agents/` gemini/kimi/qwen/plugin.json),
-`GEMINI.md`, `INSTALL.md`, `.github/*` (4 workflows + README/INSTALL translations in 5 languages).
+`GEMINI.md`, `INSTALL.md`, `.github/*` (`claude.yml` + README/INSTALL translations in 5 languages; the three check workflows are merged into `checks.yml`).
 
 **You do not have to take that on trust** — [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
 pins the upstream commit and the SHA-256 of every verbatim file, with copy-paste comparison commands.
@@ -219,8 +219,9 @@ Bounded adaptation (dsh vs the upstream distribution mechanism differs; itemized
 
 **Known limitations:** dsh has no SessionStart mechanism equivalent to the upstream always-on
 hook (`~/.claude/.i-have-adhd-always`), so this port ships the `/i-have-adhd` on-demand route only;
-upstream `scripts/check_pi_extension.py` and `pi-load-check.yml` are pi-context checks that cannot
-run once the package is renamed per this ticket — kept verbatim per the move-everything rule.
+upstream `scripts/check_pi_extension.py` is a pi-context check. After the package rename it failed because
+`kimi.plugin.json`'s name/description/homepage no longer matched `package.json`; those three fields are now
+copied from `package.json` and the check passes.
 
 </details>
 
