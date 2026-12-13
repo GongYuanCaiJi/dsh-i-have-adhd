@@ -87,7 +87,7 @@ stop adhd mode 或 normal mode    # 关闭（SKILL.md 原文规定的关法）
 逐字保留（`cmp` 验证一致，38 个文件）：`skills/i-have-adhd/SKILL.md` 与 `agents/*`、
 `extensions/i-have-adhd.ts`、`hooks/*`、`evals/*`、`scripts/*`、`tests/*`、
 各平台 manifest（`.claude-plugin/` `.codex-plugin/` `.cursor/` `.agents/` gemini/kimi/qwen/plugin.json）、
-`GEMINI.md`、`INSTALL.md`、`.github/*`（`claude.yml` + 5 种语言的 README/INSTALL 翻译；另 3 个检查 workflow 已并成 `checks.yml`）。
+`GEMINI.md`、`INSTALL.md`、`.github/*`（`claude.yml` + 5 种语言的 README/INSTALL 翻译；另 3 个检查 workflow 去掉了 `paths` 筛选、两个同名的 `load` 工作改名）。
 
 **这一点你可以自己验，不必信我们** —— [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
 钉住了上游 commit 与每个逐字文件的 SHA-256，附可直接复制的比对命令。
@@ -100,7 +100,7 @@ stop adhd mode 或 normal mode    # 关闭（SKILL.md 原文规定的关法）
 
 **已知限制：** dsh 侧没有与上游 always-on hook（`~/.claude/.i-have-adhd-always`）等价的
 SessionStart 机制，本移植只提供 `/i-have-adhd` 按需开启；上游 `scripts/check_pi_extension.py`
-与 pi 检查是 pi 语境的校验；包名改为 `dsh-i-have-adhd` 后曾因 `kimi.plugin.json` 的 name/description/homepage 对不上而失败，现已把这三个字段同步成 `package.json` 的值，检查恢复通过。
+与 pi-load 检查是 pi 语境的校验；包名改为 `dsh-i-have-adhd` 后曾因 `kimi.plugin.json` 的 name/description/homepage 对不上而失败，现已把这三个字段同步成 `package.json` 的值，检查恢复通过。
 
 </details>
 
@@ -206,7 +206,7 @@ topic changes; when in doubt, they still apply.
 Byte-identical (`cmp`-verified, 38 files): `skills/i-have-adhd/SKILL.md` and `agents/*`,
 `extensions/i-have-adhd.ts`, `hooks/*`, `evals/*`, `scripts/*`, `tests/*`,
 per-agent manifests (`.claude-plugin/` `.codex-plugin/` `.cursor/` `.agents/` gemini/kimi/qwen/plugin.json),
-`GEMINI.md`, `INSTALL.md`, `.github/*` (`claude.yml` + README/INSTALL translations in 5 languages; the three check workflows are merged into `checks.yml`).
+`GEMINI.md`, `INSTALL.md`, `.github/*` (`claude.yml` + README/INSTALL translations in 5 languages; the three check workflows lost their `paths` filters and two jobs both named `load` were renamed).
 
 **You do not have to take that on trust** — [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
 pins the upstream commit and the SHA-256 of every verbatim file, with copy-paste comparison commands.
