@@ -89,7 +89,7 @@ e9c25391912c32903b384065cfbbec1b9447d4d35ddfe80a29b4b2e9599d7820  tests/test_alw
 | `LICENSE` | added `Copyright (c) 2026 GongYuanCaiJi (dsh port)` line | dual-copyright convention; role marked in parentheses so GitHub still detects MIT |
 | `.gitignore` | merged upstream entries (`__pycache__/`, `*.py[cod]`, `evals/results/`) into the production-line `.gitignore` | the production-line `.gitignore` is required (`.upstream/`, `.serena/`, `*.log`, …) |
 | `kimi.plugin.json` | `name`, `description`, `homepage` copied from `package.json` | upstream's `scripts/check_pi_extension.py` asserts these fields match `package.json`; after the rename the Pi check failed on `name` since the port landed |
-| `.github/workflows/cursor-skill-sync.yml`, `pi-load-check.yml`, `plugin-load-check.yml` | `paths` filters removed; the two jobs both named `load` renamed `pi-load` and `plugin-load`; everything else unchanged | a check skipped by path filtering stays pending and blocks merging, so it cannot be a required check; required check names must be unique |
+| `.github/workflows/cursor-skill-sync.yml`, `pi-load-check.yml`, `plugin-load-check.yml` | `paths` filters removed; everything else unchanged | a check skipped by path filtering stays pending and blocks merging, so it cannot be a required check |
 | `src/index.js`, `cordis.patch.yml`, `test/*.test.js` | new files, no upstream counterpart | DeepSeek Harness has no skill service; the port exposes the skill through the harness's command seam (`/i-have-adhd` injects the SKILL.md body verbatim via `agent.followup`) |
 
 ### Why the command seam — the evidence that the skill cannot ship as a skill
